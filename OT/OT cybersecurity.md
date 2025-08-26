@@ -9,6 +9,7 @@ ils monitor et  controle les processus physique d'une industrie (centrifugeuse e
 ics est composer de controlleur ,  sensor , actuators et interface operateur , actionneur
 
 DCS : distributed control system , sous type de ics qui utilise des elements desentralisé ,utilisé pour **gérer automatiquement des processus industriels** en temps réel. C’est un type de ICS où les **contrôleurs sont répartis localement** (près des machines), et travaillent ensemble pour **gérer en temps réel** tout le système. , exemple valve de chlore dans une usine de traitement d'eau qui s'ouvre grace au dcs lorsqu'il remarque que le niveau est bas
+imagine tu as un 3 ordi , tu les hardening , tu met des policies , sauf que si tu veux faire ca avec 300 machine c'est dur , donc prend un AD qui va automatisé  et controler tout les machines , un DCS c'est pareil en OT , donc par exemple si j'ai plein de PLC  que l'on va appeler groupe 1 , et que dans le 2eme reacteur on a les meme plc (groupe 1) , et la 3eme reacteur on a aussi besoin de groupe 1 , on va controller les groupe 1 grace au DCS (comme un AD mais le pricincipale car groupe 1 est sous controller par un controlleur egalement different)
 
 scada : supervisory controle and data acquisition : 
 gathering , processing and storing  real time data generer par les proccess des operation 
@@ -17,6 +18,10 @@ exemple il collecte la temperature , pump speed etc ... , on appelle ca **tag**
     
 - **SCADA = supervision souvent à grande échelle et à distance et moniteur la donnée**
 mais les ligne on commencé a devenir flou entre les 2 et scada commence a faire des choses que dcs fait aussi
+
+ICS c'est comme le LAN et scada c'est comme le WAN
+
+![[Pasted image 20250826223711.png]]
 ![[Pasted image 20250726163018.png]]
 
 
@@ -57,6 +62,9 @@ Bastion : permet de surveiller , enregister et filtré toute les connexions , po
 
 **PLC** = **Programmable Logic Controller** : Un **PLC**, c’est comme un **cerveau automatisé** qui lit les capteurs et **fait agir les machines**, selon un programme logique, **sans intervention humaine**.
 
+les plc sont soit en run mode  (read only activer par switch ) soit en program mode (read write)
+les switch sont souvent verifier et proteger par clé
+
 securising framework standar ot : iec 62443 , nist 882
 
 Best OT security practice
@@ -69,8 +77,13 @@ les misconception
 field devices : fait des actions et prend des mesures dans le monde physique (motor , pompe , )
 ![[Pasted image 20250726202112.png]]
 
-- vous connaissez le purdue diagramme ? 
--  vous avez identifier tout vos endpoint ? on ne peut pas proteger ce qu'on ne sait pas ?
-- vous avez un soc inter ou externe si oui il est dispo a 99.999% , CIA , Avaibility a 100%
-- c'est des endroits tres dangereux 
-- vos plc ils sont 
+![[Pasted image 20250826220747.png]]
+
+ladder logic : 
+![[Pasted image 20250826221202.png]]
+
+https://app.plcsimulator.online/
+https://www.automationdirect.com/programmable-logic-controllers/plc-training
+
+
+
